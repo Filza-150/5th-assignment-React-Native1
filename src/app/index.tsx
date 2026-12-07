@@ -75,32 +75,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
 
-  const [selectedDays, setSelectedDays] = useState([
-    'SU', 'M', 'T', 'W', 'S'
-  ]);
-
-  const days = ['SU', 'M', 'T', 'W', 'TH', 'F', 'S'];
-
-  const toggleDay = (day) => {
-    setSelectedDays((prev) =>
-      prev.includes(day)
-        ? prev.filter((item) => item !== day)
-        : [...prev, day]
-    );
-  };
-
-  const handleSave = () => {
-    if (selectedDays.length < 5) {
-      Alert.alert('Select Days', 'Please select at least five days.');
-      return;
-    }
-
-    Alert.alert(
-      'Saved!',
-      `Your meditation days: ${selectedDays.join(', ')}`
-    );
-  };
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -151,9 +125,7 @@ export default function HomeScreen() {
             <Text style={styles.fadedTime}>32</Text>
             <Text style={styles.fadedTime}>PM</Text>
           </View>
-
         </View>
-
 
         <View style={styles.daysHeading}>
           <Text style={styles.heading}>
@@ -166,48 +138,15 @@ export default function HomeScreen() {
           </Text>
         </View>
 
-
-        <View style={styles.daysContainer}>
-
-          {days.map((day) => {
-            const isSelected = selectedDays.includes(day);
-
-            return (
-              <Pressable
-                key={day}
-                onPress={() => toggleDay(day)}
-                style={[
-                  styles.dayButton,
-                  isSelected && styles.selectedDay
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.dayText,
-                    isSelected && styles.selectedDayText
-                  ]}
-                >
-                  {day}
-                </Text>
-              </Pressable>
-            );
-          })}
-
-        </View>
-
-
         <View style={styles.bottomSection}>
 
           <Pressable
             style={styles.saveButton}
-            onPress={handleSave}
           >
             <Text style={styles.saveText}>SAVE</Text>
           </Pressable>
 
-          <Pressable
-            onPress={() => Alert.alert('No Thanks', 'You can set this up later.')}
-          >
+          <Pressable>
             <Text style={styles.noThanks}>NO THANKS</Text>
           </Pressable>
 
@@ -303,38 +242,6 @@ const styles = StyleSheet.create({
 
   daysHeading: {
     marginBottom: 20,
-  },
-
-  daysContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 30,
-  },
-
-  dayButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#D5D5DA',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  selectedDay: {
-    backgroundColor: '#393943',
-    borderColor: '#393943',
-  },
-
-  dayText: {
-    color: '#A9A9B0',
-    fontSize: 10,
-    fontWeight: '600',
-  },
-
-  selectedDayText: {
-    color: '#FFFFFF',
   },
 
   // BOTTOM BUTTONS
