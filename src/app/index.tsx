@@ -139,11 +139,9 @@ export default function HomeScreen() {
             return (
               <Pressable
                 key={day}
-                style={[styles.dayButton]}
+                style={styles.dayButton}
               >
-                <Text
-                  style={[styles.dayText]}
-                >
+                <Text style={styles.dayText} >
                   {day}
                 </Text>
               </Pressable>
