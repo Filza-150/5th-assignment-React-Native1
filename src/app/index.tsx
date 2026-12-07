@@ -92,12 +92,6 @@ export default function HomeScreen() {
         <View style={styles.timerSection}>
 
           <View style={styles.timeRow}>
-            <Text style={styles.fadedTime}>9</Text>
-            <Text style={styles.fadedTime}>28</Text>
-            <Text style={styles.fadedTime}>AM</Text>
-          </View>
-
-          <View style={styles.timeRow}>
             <Text style={styles.normalTime}>10</Text>
             <Text style={styles.normalTime}>29</Text>
             <Text style={styles.normalTime}>AM</Text>
@@ -113,12 +107,6 @@ export default function HomeScreen() {
             <Text style={styles.normalTime}>12</Text>
             <Text style={styles.normalTime}>31</Text>
             <Text style={styles.normalTime}>PM</Text>
-          </View>
-
-          <View style={styles.timeRow}>
-            <Text style={styles.fadedTime}>1</Text>
-            <Text style={styles.fadedTime}>32</Text>
-            <Text style={styles.fadedTime}>PM</Text>
           </View>
         </View>
 
@@ -246,11 +234,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     height: 25,
-  },
-
-  fadedTime: {
-    color: '#E1E0E7',
-    fontSize: 12,
   },
 
   normalTime: {
