@@ -1,8 +1,5 @@
-// import * as Device from 'expo-device';
-// import { StyleSheet, View, Text, Pressable } from 'react-native';
-// import { SafeAreaView } from 'react-native-safe-area-context';
-
-
+import { StyleSheet, View, Text, Pressable, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // export default function HomeScreen() {
 //   return(
@@ -69,11 +66,9 @@
 
 
 
-import React, { useState } from 'react';
-import { StyleSheet, View, Text, Pressable, Alert, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
+   const days = ['SU', 'M', 'T', 'W', 'TH', 'F', 'S'];
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -136,6 +131,37 @@ export default function HomeScreen() {
             Everyday is best, but we recommend picking
             at least five.
           </Text>
+        </View>
+        {/* <View>
+          <View></View>
+          <View></View>
+          <View></View>
+          <View></View>
+          <View></View>
+          <View></View>
+          <View></View>
+          <View></View>
+        </View> */}
+
+        <View style={styles.daysContainer}>
+
+          {days.map((day) => {
+            
+
+            return (
+              <Pressable
+                key={day}
+                style={[styles.dayButton]}
+              >
+                <Text
+                  style={[styles.dayText]}
+                >
+                  {day}
+                </Text>
+              </Pressable>
+            );
+          })}
+
         </View>
 
         <View style={styles.bottomSection}>
@@ -243,7 +269,29 @@ const styles = StyleSheet.create({
   daysHeading: {
     marginBottom: 20,
   },
+   daysContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 30,
+  },
 
+  dayButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1,
+    // borderColor: '#D5D5DA',
+    backgroundColor: "#464553",
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  dayText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: '600',
+  },
   // BOTTOM BUTTONS
 
   bottomSection: {
